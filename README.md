@@ -9,7 +9,7 @@ Live: https://rigal-dev.github.io/palimpsest-04/
 ## Interaction
 
 - **Align (bottom center, or keys `1`–`6`):** smoothly transitions all bodies (`800ms` retargetable cubic easing) to align by **Height** (normalized crown-to-heel), **Skull**, **Heart**, **Spine**, **Pelvis**, or **Scale** (true 1:1 physical human height on a shared floor baseline).
-- **Show (bottom center):** independently fade **X-Ray**, **Body**, **Skeleton**, **Ribs**, **Heart**, and **Lungs**.
+- **Show (bottom center):** independently fade **Skeleton**, **Lungs** (shown by default), **X-Ray**, **Body**, **Ribs**, and **Heart**.
 - **Light / Dark mode** (top right, or press `D`): switches between deep radiographic lightbox mode (luminous bone on obsidian) and warm archival paper with carbon-ink hairlines and tonal wash.
 - **Scroll, pinch, or use `−` / `+`** to zoom (50%–600%) and drag to pan while re-rasterizing crisp `0.5px` screen-space hairlines at native resolution.
 

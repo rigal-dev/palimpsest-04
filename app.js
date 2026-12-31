@@ -32,7 +32,7 @@ const LIGHT_INK = [29, 26, 23];
 const DARK_INK = [235, 227, 213];
 
 const ALIGN_MODES = ["height", "skull", "heart", "spine", "pelvis", "scale"];
-const LAYER_KEYS = ["xray", "body", "skeleton", "ribs", "heart", "lungs"];
+const LAYER_KEYS = ["skeleton", "lungs", "xray", "body", "ribs", "heart"];
 
 const LAYER_WEIGHTS = {
   body: 0.9,
@@ -154,21 +154,21 @@ let revealActive = false;
 let revealOrigin = -Infinity;
 
 const visibleLayers = {
-  xray: true,
-  body: true,
   skeleton: true,
+  lungs: true,
+  xray: false,
+  body: false,
   ribs: false,
   heart: false,
-  lungs: false,
 };
 
 const layerTweens = {
-  xray: { cur: 1, from: 1, to: 1, start: -Infinity, active: false },
-  body: { cur: 1, from: 1, to: 1, start: -Infinity, active: false },
   skeleton: { cur: 1, from: 1, to: 1, start: -Infinity, active: false },
+  lungs: { cur: 1, from: 1, to: 1, start: -Infinity, active: false },
+  xray: { cur: 0, from: 0, to: 0, start: -Infinity, active: false },
+  body: { cur: 0, from: 0, to: 0, start: -Infinity, active: false },
   ribs: { cur: 0, from: 0, to: 0, start: -Infinity, active: false },
   heart: { cur: 0, from: 0, to: 0, start: -Infinity, active: false },
-  lungs: { cur: 0, from: 0, to: 0, start: -Infinity, active: false },
 };
 
 let rafId = null;
