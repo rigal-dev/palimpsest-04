@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palimpsest 04 — Human Radiographs</title>
+  <meta
+    name="description"
+    content="A frameless minimalist artwork layering aligned whole-body human X-ray radiographs and 0.5px anatomical line drawings derived from open-access ENHANCE.PET 1.6k total-body CT scans."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311100e'/%3E%3Cellipse cx='16' cy='7' rx='2.8' ry='3.4' fill='none' stroke='%23ebe3d5' stroke-width='0.9' opacity='0.85'/%3E%3Cpath d='M16 10.4v10M11.5 13.2h9M12.2 15.6h7.6M13 18h6M13.2 20.5l-1.4 7.5M18.8 20.5l1.4 7.5' fill='none' stroke='%23ebe3d5' stroke-width='0.85' stroke-linecap='round' opacity='0.85'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./styles.css?v=1" />
+</head>
+<body class="is-dark">
+  <header class="quiet-header">
+    <div class="title-group">
+      <h1 class="app-title">Palimpsest 04</h1>
+      <p id="app-subtitle" class="app-subtitle">ENHANCE.PET 1.6k · Whole-Body Human Radiographs</p>
+    </div>
+
+    <div class="header-actions">
+      <button
+        id="btn-theme"
+        class="mode-toggle theme-toggle is-dark"
+        type="button"
+        aria-pressed="true"
+        aria-label="Dark mode. Switch to light mode."
+        title="Dark mode — click for light"
+      >
+        <svg class="mode-icon icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56" />
+        </svg>
+        <svg class="mode-icon icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main
+    id="canvas-surface"
+    class="canvas-surface"
+    aria-label="Aligned whole-body human X-ray radiographs and 0.5px anatomical outlines. Scroll or pinch to zoom and drag to pan."
+  >
+    <canvas
+      id="palimpsest-canvas"
+      class="palimpsest-canvas"
+      aria-hidden="true"
+    ></canvas>
+  </main>
+
+  <footer class="quiet-footer">
+    <div class="control-stack">
+      <nav id="align-controls" class="control-row" aria-label="Align bodies by anatomical anchor">
+        <span class="nav-label">Align</span>
+        <div class="control-items">
+          <button class="quiet-btn nav-btn is-active" type="button" data-align="height" aria-pressed="true">Height</button>
+          <button class="quiet-btn nav-btn" type="button" data-align="skull" aria-pressed="false">Skull</button>
+          <button class="quiet-btn nav-btn" type="button" data-align="heart" aria-pressed="false">Heart</button>
+          <button class="quiet-btn nav-btn" type="button" data-align="spine" aria-pressed="false">Spine</button>
+          <button class="quiet-btn nav-btn" type="button" data-align="pelvis" aria-pressed="false">Pelvis</button>
+          <button class="quiet-btn nav-btn" type="button" data-align="scale" aria-pressed="false">Scale</button>
+        </div>
+      </nav>
+
+      <div id="layer-controls" class="control-row" role="group" aria-label="Show or hide anatomical layers">
+        <span class="nav-label">Show</span>
+        <div class="control-items">
+          <button class="quiet-btn layer-btn is-on" type="button" data-layer="xray" aria-pressed="true">X-Ray</button>
+          <button class="quiet-btn layer-btn is-on" type="button" data-layer="body" aria-pressed="true">Body</button>
+          <button class="quiet-btn layer-btn is-on" type="button" data-layer="skeleton" aria-pressed="true">Skeleton</button>
+          <button class="quiet-btn layer-btn" type="button" data-layer="ribs" aria-pressed="false">Ribs</button>
+          <button class="quiet-btn layer-btn" type="button" data-layer="heart" aria-pressed="false">Heart</button>
+          <button class="quiet-btn layer-btn" type="button" data-layer="lungs" aria-pressed="false">Lungs</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-actions">
+      <div class="zoom-controls" aria-label="Canvas zoom">
+        <button id="btn-zoom-out" class="quiet-btn zoom-step" type="button" aria-label="Zoom out">&minus;</button>
+        <button id="btn-zoom-reset" class="quiet-btn zoom-readout" type="button" title="Reset zoom (0)">100%</button>
+        <button id="btn-zoom-in" class="quiet-btn zoom-step" type="button" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js?v=6" type="module"></script>
+</body>
+</html>
