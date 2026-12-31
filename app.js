@@ -844,7 +844,7 @@ async function init() {
   updateLayerButtonsUi();
   updateZoomUi();
 
-  const res = await fetch("./data/bodies.json?v=5");
+  const res = await fetch("./data/bodies.json?v=8");
   const dataset = await res.json();
   const items = Array.isArray(dataset.items) ? dataset.items : [];
   atlasMeta = dataset.atlas || null;
@@ -855,7 +855,7 @@ async function init() {
 
   if (atlasMeta && atlasMeta.src) {
     try {
-      const img = await loadAtlasImage(`./data/${atlasMeta.src}?v=5`);
+      const img = await loadAtlasImage(`./data/${atlasMeta.src}?v=8`);
       [atlasLightCanvas, atlasDarkCanvas] = await Promise.all([
         buildTintedAtlas(img, LIGHT_INK),
         buildTintedAtlas(img, DARK_INK),

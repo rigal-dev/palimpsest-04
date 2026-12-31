@@ -179,6 +179,17 @@ def process_case(args):
     try:
         # 1. Load anatomical masks one by one, accumulate bone+organ 3D seed (4x4x2) & 2D projections
         pb, (dx, dy, dz), ax = fast_load_nii(f"{case_dir}/Peripheral-Bones.nii.gz")
+        # Reject scans where the CT top slice guillotines the upper cranium (>= 55 mm wide on top slice)
+        skull_z = np.where(np.any(pb == 23, axis=(0, 1)))[0]
+        if len(skull_z) == 0:
+            return mark_skip("missing_skull")
+        top_z = int(skull_z[-1] if ax[2] == "S" else skull_z[0])
+        dist_top = (pb.shape[2] - 1 - top_z) if ax[2] == "S" else top_z
+        if dist_top == 0:
+            xs_top = np.where(np.any(pb[:, :, top_z] == 23, axis=1))[0]
+            top_w_mm = (xs_top[-1] - xs_top[0] + 1) * dx if len(xs_top) else 0.0
+            if top_w_mm >= 55.0:
+                return mark_skip(f"clipped_skull_top_{top_w_mm:.0f}mm")
         z_step = 2 if dz < 1.6 else 1
         dz_eff = dz * z_step
         pb_s = pb[::2, ::2, ::z_step]
@@ -499,8 +510,9 @@ def strip_top_fov_edges(svg_path):
             dx = abs(x2 - cx)
             dy = abs(y2 - cy)
             is_flat_top = (cy <= 157.5 and y2 <= 157.5 and dy < 1.8 and dx > 8.0)
+            is_upper_fov = (cy <= 150.0 and y2 <= 150.0 and dx > 10.0 and (dy / dx) < 0.08)
             is_rot_top = (149.0 <= cy <= 164.5 and 149.0 <= y2 <= 164.5 and dx > 24.0 and (dy / dx) < 0.09)
-            if is_flat_top or is_rot_top:
+            if is_flat_top or is_upper_fov or is_rot_top:
                 out.append(f"M{x2:g},{y2:g}")
                 sub_open = False
             else:
